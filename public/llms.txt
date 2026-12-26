@@ -1,0 +1,32 @@
+# Halo
+
+> Readable names for the Rialo network: .halo, .rialo, .rlo and .ria. A name replaces a long
+> wallet address, carries a profile, and can delegate limited power to AI agents.
+
+Site: https://halonames.xyz
+API: https://api.halonames.xyz
+
+## Names
+- Labels use a to z, digits and hyphens, 3 to 32 characters, no leading, trailing or double hyphen.
+- Price per year in USD, paid in RLO: 3 characters $320, 4 characters $80, 5 or more $5.
+- The same label on two or more extensions in one checkout is 15% off.
+- After expiry: 90 days of grace (owner only), then a 21 day premium that halves daily from $10,000.
+- Subnames (pay.nova.rialo) are free and created by the name's owner.
+
+## Resolve a name
+GET https://api.halonames.xyz/api/state returns the public registry.
+`state.names["nova.rialo"].records.rialo` is the address the name points to.
+
+## Agents over MCP
+Endpoint: https://onlatch.com/proxy/mcp (the Halo Gateway on Latch), with the agent's own key in
+the X-Halo-Agent-Key header. Tools: halo_whoami, halo_search, halo_resolve, halo_reverse,
+halo_quote, halo_register, halo_renew, halo_set_records.
+Every agent has a policy set by the name's owner: which actions, which names, and a yearly budget
+in USD. Calls outside the policy are refused by Halo and logged on the name's Agents tab.
+
+## Pages
+- / search and register
+- /names names you own
+- /how pricing, lifecycle and naming rules
+- /developers resolving names and connecting an agent
+- /<name> the public profile of a name, for example /atlas.rialo
