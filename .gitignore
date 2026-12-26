@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-demo
+dist-fail
+dist-preview
+data
+.env
+.env.local
+*.local
+tsconfig.tsbuildinfo
+.DS_Store
