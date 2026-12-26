@@ -1,0 +1,8 @@
+# Add to /etc/caddy/Caddyfile, then: sudo systemctl reload caddy
+api.halonames.xyz {
+	encode gzip
+	# Server-sent events and MCP need unbuffered responses
+	reverse_proxy 127.0.0.1:8787 {
+		flush_interval -1
+	}
+}

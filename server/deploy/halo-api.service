@@ -1,0 +1,21 @@
+[Unit]
+Description=Halo API (names for Rialo) with MCP for agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=halo
+WorkingDirectory=/opt/halo
+EnvironmentFile=/etc/halo/halo.env
+ExecStart=/usr/bin/npx tsx server/index.ts
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/halo
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
